@@ -26,3 +26,9 @@ Netlify is connected to this repo for continuous deployment. **Any commit pushed
 Edit `index.html` and commit to `main`. That's it — Netlify does the rest.
 
 To work locally, clone this repo (for example with GitHub Desktop), edit, then commit & push. Every push auto-deploys.
+
+## Rides from Discord
+
+Members use `/ride` (or an **Add a Ride** button) in the club's Discord. `netlify/functions/discord-rides.mjs` checks the request really came from Discord, then passes the ride to the Google Apps Script in `netlify/google/rides-calendar.gs`, which writes it to the ride calendar. The environment variables it needs are listed at the top of the function; until they are set it answers "Not set up yet".
+
+Run the tests with `node --test tests/*.mjs`.
