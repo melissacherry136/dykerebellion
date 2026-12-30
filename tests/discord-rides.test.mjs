@@ -13,17 +13,19 @@ test('dates', () => {
 });
 test('times', () => {
   const h = x => x * 60;
-  for (const [s, a, b] of [['9:30am', 570, 750], ['9 AM', 540, 720], ['9 a.m.', 540, 720], ['10am-2pm', 600, h(14)], ['10am - 2', 600, h(14)], ['9-1pm', 540, h(13)],
-    ['1-3pm', h(13), h(15)], ['9-11:30am', 540, 690], ['noon', 720, 900], ['14:00', h(14), h(17)], ['10am to 2pm', 600, h(14)], ['11-12pm', 660, 720], ['10pm-1am', h(22), h(25)], ['10pm', h(22), h(25)]])
+  for (const [s, a, b] of [['9:30am for 3 hours', 570, 750], ['9 AM, 2.5 hrs', 540, 690], ['noon for 1 hour', 720, 780], ['10pm for about 3h', h(22), h(25)], ['10am-2pm', 600, h(14)], ['10am - 2', 600, h(14)], ['9-1pm', 540, h(13)],
+    ['1-3pm', h(13), h(15)], ['9-11:30am', 540, 690], ['10am to 2pm', 600, h(14)], ['11-12pm', 660, 720], ['10pm-1am', h(22), h(25)]])
     assert.deepEqual(parseTime(s), { start: a, end: b }, s);
+  for (const [s, start] of [['9:30am', 570], ['9 AM', 540], ['9 a.m.', 540], ['noon', 720], ['14:00', h(14)]]) assert.deepEqual(parseTime(s), { start }, s);
   assert.deepEqual(parseTime('All day'), { allDay: true });
-  for (const s of ['9', '9:30', 'morning', '25:00', '13pm', '9:75am']) assert.throws(() => parseTime(s), Error, s);
+  for (const s of ['9', '9:30', 'morning', '25:00', '13pm', '9:75am', '9am for 20 hours', '9am-1pm for 3 hours', 'all day for 3 hours', '9am for 0 hours']) assert.throws(() => parseTime(s), Error, s);
 });
 test('when', () => {
   const now = { date: T, time: '10:50' };
-  assert.deepEqual(parseWhen('today', '10pm', now), { allDay: false, date: T, start: `${T} 22:00`, end: '2026-12-31 01:00' });
+  assert.deepEqual(parseWhen('today', '10pm-1am', now), { allDay: false, date: T, start: `${T} 22:00`, end: '2026-12-31 01:00' });
   assert.throws(() => parseWhen('today', '9am', now), /passed/);
-  assert.equal(showWhen(parseWhen('1/10', '9:30am', now)), 'Sunday, January 10, 2027, 9:30 AM to 12:30 PM');
+  assert.equal(showWhen(parseWhen('1/10', '9:30am', now)), 'Sunday, January 10, 2027, 9:30 AM');
+  assert.equal(showWhen(parseWhen('1/10', '9:30am-noon', now)), 'Sunday, January 10, 2027, 9:30 AM to 12:00 PM');
 });
 
 const { publicKey, privateKey } = generateKeyPairSync('ed25519');
@@ -55,7 +57,7 @@ test('refuses other servers', async () => assert.match((await send({ type: 2, gu
 test('/ride opens a form within Discord limits', async () => {
   const d = (await send({ type: 2, data: { name: 'ride' } })).out;
   assert.equal(d.type, 9); assert.equal(d.data.components.length, 5);
-  for (const c of d.data.components) assert.ok(c.label.length <= 45 && c.component.placeholder.length <= 100);
+  for (const c of d.data.components) assert.ok(c.label.length <= 45 && (c.description || '').length <= 100 && c.component.placeholder.length <= 100);
 });
 test('adds a ride and posts it', async () => {
   const r = await send(submit(good));

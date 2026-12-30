@@ -64,11 +64,20 @@ function clock(h, m, ap) {
   return h * 60 + m;
 }
 
-// Returns {allDay:true} or {start, end} in minutes from midnight (end may pass 1440).
+// Returns {allDay:true}, {start} or {start, end} in minutes from midnight (end may pass 1440).
+// No end means the poster gave no length, and none is shown anywhere.
 export function parseTime(text) {
   const s = text.toLowerCase().replace(/\bnoon\b/g, '12pm').replace(/\bmidnight\b/g, '12am')
     .replace(/([ap])\.?\s?m\b\.?/g, '$1').replace(/\s*(?:-|–|—|\bto\b|\buntil\b|\btill?\b)\s*/g, '-').replace(/\s+/g, '').trim();
   if (/^all-?day$/.test(s)) return { allDay: true };
+  const long = s.match(/^(.+?),?(?:for|,)(?:about)?(\d{1,2}(?:\.\d+)?)(?:hours?|hrs?|h)$/); // "9:30am for 3 hours"
+  if (long) {
+    const { start, end } = parseTime(long[1]);
+    const length = Math.round(long[2] * 60);
+    if (start === undefined || end !== undefined || length < 1) throw new Error("I couldn't read that time. Try 9:30am for 3 hours.");
+    if (length > 960) throw new Error('That ride is over 16 hours long. Please check the times, or use all day.');
+    return { start, end: start + length };
+  }
   const bad = new Error("I couldn't read that time. Try 9:30am, 10am-2pm, or all day.");
   const r = s.match(/^(\d{1,2})(?::(\d{2}))?([ap])?(?:-(\d{1,2})(?::(\d{2}))?([ap])?)?$/);
   if (!r) throw bad;
@@ -77,7 +86,7 @@ export function parseTime(text) {
   if (!a1 && !a2 && !h24(h1)) throw new Error('Please add am or pm to the time, like 9:30am.');
   let start = clock(h1, m1, a1 || (h2 && !h24(h1) ? a2 : undefined));
   if (start === null) throw bad;
-  if (!h2) return { start, end: start + 180 };
+  if (!h2) return { start };
   let end = clock(h2, m2, a2 || (h24(h2) ? undefined : a1));
   if (end === null) throw bad;
   if (!a1 && a2 && start >= end && !h24(h1)) start = clock(h1, m1, a2 === 'p' ? 'a' : 'p'); // 9-1pm is 9am-1pm
@@ -93,10 +102,11 @@ export function parseWhen(dateText, timeText, now = nowInZone()) {
   const t = parseTime(timeText);
   if (t.allDay) return { allDay: true, date };
   if (date === now.date && hhmm(t.start) <= now.time) throw new Error('That time has already passed today.');
+  if (t.end === undefined) return { allDay: false, date, start: `${date} ${hhmm(t.start)}` };
   return { allDay: false, date, start: `${date} ${hhmm(t.start)}`, end: `${addDays(date, Math.floor(t.end / 1440))} ${hhmm(t.end)}` };
 }
 
 export const showDate = d => new Intl.DateTimeFormat('en-US',
   { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(utc(d));
 const show12 = s => { const [h, m] = s.slice(11).split(':').map(Number); return `${h % 12 || 12}:${pad(m)} ${h < 12 ? 'AM' : 'PM'}`; };
-export const showWhen = w => w.allDay ? `${showDate(w.date)}, all day` : `${showDate(w.date)}, ${show12(w.start)} to ${show12(w.end)}`;
+export const showWhen = w => w.allDay ? `${showDate(w.date)}, all day` : `${showDate(w.date)}, ${show12(w.start)}${w.end ? ` to ${show12(w.end)}` : ''}`;

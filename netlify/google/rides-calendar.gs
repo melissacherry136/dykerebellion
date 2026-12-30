@@ -18,7 +18,7 @@ function doPost(e) {
       const opts = { location: r.spot, description: plain_(r.notes || '') };
       const at = s => Utilities.parseDate(s, ZONE, 'yyyy-MM-dd HH:mm');
       const ev = r.allDay ? cal.createAllDayEvent(r.name, at(r.date + ' 12:00'), opts)
-        : cal.createEvent(r.name, at(r.start), at(r.end), opts);
+        : cal.createEvent(r.name, at(r.start), at(r.end || r.start), opts);
       ev.setTag('from', 'discord');
       out = { ok: true, id: ev.getId() };
     } else if (r.action === 'remove') {

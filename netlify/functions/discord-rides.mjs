@@ -17,7 +17,7 @@ const EPHEMERAL = 64;
 const FIELDS = [
   ['name', 'Ride name', 'Sunday Coast Run', 80, true],
   ['date', 'Date', 'Jan 10, 1/10, or Saturday', 40, true],
-  ['time', 'Start time', '9:30am, 10am-2pm, or all day', 40, true],
+  ['time', 'Start time', '9:30am, 10am-2pm, 9am for 3 hours, or all day', 40, true],
   ['spot', 'Meeting spot', 'Where to meet', 150, true],
   ['notes', 'Route or notes', 'Kickstands up at 10. Lunch in Pescadero.', 900, false],
 ];
@@ -40,7 +40,7 @@ export function signed(body, signature, timestamp, publicKey, now = Date.now()) 
 
 function form(values = {}) {
   return json({ type: 9, data: { custom_id: 'ride', title: 'Add a Ride', components: FIELDS.map(([id, label, placeholder, max, required]) => ({
-    type: 18, label, ...(id === 'spot' && { description: 'This shows on the public website calendar.' }),
+    type: 18, label, ...(id === 'time' && { description: 'How long is the ride? Add an end time or hours, or leave that off.' }),
     component: { type: 4, custom_id: id, style: id === 'notes' ? 2 : 1, placeholder, max_length: max, required,
       ...(values[id] && { value: values[id].slice(0, max) }) },
   })) } });
