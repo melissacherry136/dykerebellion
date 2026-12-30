@@ -16,7 +16,7 @@ const API = 'https://discord.com/api/v10';
 const EPHEMERAL = 64;
 const FIELDS = [
   ['name', 'Ride name', 'Sunday Coast Run', 80, true],
-  ['date', 'Date', 'Sat Jan 10, or 1/10', 40, true],
+  ['date', 'Date', 'Jan 10, 1/10, or Saturday', 40, true],
   ['time', 'Start time', '9:30am, 10am-2pm, or all day', 40, true],
   ['spot', 'Meeting spot', 'Where to meet', 150, true],
   ['notes', 'Route or notes', 'Kickstands up at 10. Lunch in Pescadero.', 900, false],

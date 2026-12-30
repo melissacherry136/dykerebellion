@@ -1,4 +1,4 @@
-// Turns what a member types ("Sat Jan 10", "9:30am") into calendar dates and times.
+// Turns what a member types ("Jan 10", "9:30am") into calendar dates and times.
 // Everything is Bay Area wall-clock time; no Date math depends on the server's zone.
 export const ZONE = 'America/Los_Angeles';
 const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
@@ -18,7 +18,7 @@ export function nowInZone(now = new Date()) {
 
 function make(y, m, d) {
   const t = new Date(Date.UTC(y, m - 1, d));
-  if (t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d) throw new Error("That date doesn't exist. Try something like Sat Jan 10.");
+  if (t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d) throw new Error("That date doesn't exist. Try something like Jan 10.");
   return iso(t);
 }
 
@@ -38,7 +38,7 @@ export function parseDate(text, today) {
   else if ((r = rest.match(/^(\d{1,2})[/-](\d{1,2})(?:[/-](\d{4}|\d{2}))?$/))) [m, d, y] = [+r[1], +r[2], r[3] && +r[3]];
   else if ((r = rest.match(new RegExp(`^${mon} (\\d{1,2})(?: (\\d{4}))?$`)))) [m, d, y] = [MONTHS.indexOf(r[1]) + 1, +r[2], r[3] && +r[3]];
   else if ((r = rest.match(new RegExp(`^(\\d{1,2}) ${mon}(?: (\\d{4}))?$`)))) [d, m, y] = [+r[1], MONTHS.indexOf(r[2]) + 1, r[3] && +r[3]];
-  else throw new Error("I couldn't read that date. Try something like Sat Jan 10 or 1/10.");
+  else throw new Error("I couldn't read that date. Try something like Jan 10 or 1/10.");
   if (y && y < 100) y += 2000;
   let out;
   if (y) out = make(y, m, d);
