@@ -79,7 +79,7 @@ h1 .hl{color:var(--purple-lt)}
 .shirts label{position:relative; cursor:pointer}
 .shirts input{position:absolute; opacity:0}
 .shirts span{display:flex; align-items:center; gap:10px; min-height:46px; padding:0 18px; border:1.5px solid var(--line); border-radius:2px; font-family:'Oswald',sans-serif}
-.shirts i{width:18px; height:18px; border-radius:50%; background:var(--c)}
+.shirts i{width:18px; height:18px; border-radius:50%; background:var(--c); border:1px solid rgba(244,241,247,.55)}
 .shirts input:checked+span{border-color:var(--red); background:var(--ink-2)}
 .shirts input:focus-visible+span,.btn:focus-visible{outline:3px solid var(--purple-lt); outline-offset:2px}
 .crew{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
@@ -112,6 +112,13 @@ footer{position:relative; z-index:2; margin-top:auto; padding-top:48px; font-fam
       <label><input type="radio" name="shirt" value="ash" checked><span style="--c:#c9cac8"><i></i>Ash</span></label>
       <label><input type="radio" name="shirt" value="white"><span style="--c:#fff"><i></i>White</span></label>
       <label><input type="radio" name="shirt" value="lavender"><span style="--c:#b294e6"><i></i>Lavender</span></label>
+      <label><input type="radio" name="shirt" value="pink"><span style="--c:#f27fa0"><i></i>Pink</span></label>
+      <label><input type="radio" name="shirt" value="light-blue"><span style="--c:#c5e1ee"><i></i>Light Blue</span></label>
+      <label><input type="radio" name="shirt" value="orange"><span style="--c:#ee6420"><i></i>Orange</span></label>
+      <label><input type="radio" name="shirt" value="irish-green"><span style="--c:#0aa54a"><i></i>Irish Green</span></label>
+      <label><input type="radio" name="shirt" value="forest-green"><span style="--c:#25482f"><i></i>Forest Green</span></label>
+      <label><input type="radio" name="shirt" value="maroon"><span style="--c:#56202b"><i></i>Maroon</span></label>
+      <label><input type="radio" name="shirt" value="navy"><span style="--c:#25324a"><i></i>Navy</span></label>
     </fieldset>
 
     <div class="crew">
@@ -170,12 +177,12 @@ footer{position:relative; z-index:2; margin-top:auto; padding-top:48px; font-fam
   <script>
   document.getElementById('yr').textContent=new Date().getFullYear();
   // Shopify listing in the Dyke Rebellion store: product address and one variant id per character and shirt
-  const SHOP={url:'https://dyke-rebellion.myshopify.com/products/pride-folx-plush-dyke-rebellion',variants:{"butch-ash": 49779365216340, "bun-ash": 49779365249108, "jaggie-ash": 49779365281876, "goldie-ash": 49779365314644, "pam-ash": 49779365347412, "knit-ash": 49779365380180, "butch-lavender": 49779365412948, "bun-lavender": 49779365445716, "jaggie-lavender": 49779365478484, "goldie-lavender": 49779365511252, "pam-lavender": 49779365544020, "knit-lavender": 49779365576788, "butch-white": 49779365609556, "bun-white": 49779365642324, "jaggie-white": 49779365675092, "goldie-white": 49779365707860, "pam-white": 49779365740628, "knit-white": 49779365773396}};
+  const SHOP={url:'https://dyke-rebellion.myshopify.com/products/pride-folx-plush-dyke-rebellion',variants:{"pam-ash": 49779365347412, "bun-ash": 49779365249108, "goldie-ash": 49779365314644, "jaggie-ash": 49779365281876, "butch-ash": 49779365216340, "knit-ash": 49779365380180, "pam-white": 49779365740628, "bun-white": 49779365642324, "goldie-white": 49779365707860, "jaggie-white": 49779365675092, "butch-white": 49779365609556, "knit-white": 49779365773396, "pam-lavender": 49779365544020, "bun-lavender": 49779365445716, "goldie-lavender": 49779365511252, "jaggie-lavender": 49779365478484, "butch-lavender": 49779365412948, "knit-lavender": 49779365576788, "pam-pink": 49841774755924, "bun-pink": 49841774657620, "goldie-pink": 49841774723156, "jaggie-pink": 49841774690388, "butch-pink": 49841774624852, "knit-pink": 49841774788692, "pam-light-blue": 49841773969492, "bun-light-blue": 49841773871188, "goldie-light-blue": 49841773936724, "jaggie-light-blue": 49841773903956, "butch-light-blue": 49841773838420, "knit-light-blue": 49841774002260, "pam-orange": 49841774559316, "bun-orange": 49841774461012, "goldie-orange": 49841774526548, "jaggie-orange": 49841774493780, "butch-orange": 49841774428244, "knit-orange": 49841774592084, "pam-irish-green": 49841773772884, "bun-irish-green": 49841773674580, "goldie-irish-green": 49841773740116, "jaggie-irish-green": 49841773707348, "butch-irish-green": 49841773641812, "knit-irish-green": 49841773805652, "pam-forest-green": 49841773576276, "bun-forest-green": 49841773477972, "goldie-forest-green": 49841773543508, "jaggie-forest-green": 49841773510740, "butch-forest-green": 49841773445204, "knit-forest-green": 49841773609044, "pam-maroon": 49841774166100, "bun-maroon": 49841774067796, "goldie-maroon": 49841774133332, "jaggie-maroon": 49841774100564, "butch-maroon": 49841774035028, "knit-maroon": 49841774198868, "pam-navy": 49841774362708, "bun-navy": 49841774264404, "goldie-navy": 49841774329940, "jaggie-navy": 49841774297172, "butch-navy": 49841774231636, "knit-navy": 49841774395476}};
   function dress(c){
     document.querySelectorAll('.folx').forEach(f=>{
       const k=f.dataset.k, img=f.querySelector('img'), a=f.querySelector('.buy');
       img.src='pride-folx/'+k+'-'+c+'.jpg';
-      img.alt=f.querySelector('h3').textContent+' plush in '+(c==='ash'?'an ':'a ')+c+' Dyke Rebellion™ T-shirt';
+      img.alt=f.querySelector('h3').textContent+' plush in '+(/^[aio]/.test(c)?'an ':'a ')+c.replace('-',' ')+' Dyke Rebellion™ T-shirt';
       const v=SHOP.variants[k+'-'+c];
       if(SHOP.url) a.href=SHOP.url+(v?'?variant='+v:'');
     });
