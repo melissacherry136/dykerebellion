@@ -5,7 +5,7 @@
 //   DISCORD_PUBLIC_KEY   Discord app > General Information
 //   DISCORD_GUILD_ID     the club's server; every other server is refused
 //   DISCORD_BOT_TOKEN    Discord app > Bot; only used to register the commands
-//   RIDES_SCRIPT_URL     Apps Script web app address, including ?key=...
+//   RIDES_SCRIPT_URL     Apps Script web app address; the script checks Discord's signature itself
 //   DISCORD_RIDES_ROLE_ID (optional) only this role may post rides
 import { createPublicKey, verify } from 'node:crypto';
 import { parseWhen, showWhen } from '../lib/when.mjs';
@@ -46,9 +46,9 @@ function form(values = {}) {
   })) } });
 }
 
-async function calendar(payload) {
+async function calendar(i, payload) {
   const res = await fetch(process.env.RIDES_SCRIPT_URL, { method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(payload), signal: AbortSignal.timeout(20000) });
+    body: JSON.stringify({ ...payload, proof: i.proof }), signal: AbortSignal.timeout(20000) });
   const out = JSON.parse(await res.text());
   if (!out.ok) throw new Error(out.error || 'calendar refused');
   return out;
@@ -63,7 +63,7 @@ const editReply = async (i, body) => {
 async function addRide(i, ride, when) {
   let id;
   try {
-    ({ id } = await calendar({ action: 'add', name: ride.name, spot: ride.spot, notes: ride.notes, ...when }));
+    ({ id } = await calendar(i, { action: 'add', name: ride.name, spot: ride.spot, notes: ride.notes, ...when }));
   } catch (e) {
     console.error('add failed', e.message);
     return editReply(i, { content: "I couldn't confirm that ride went on the calendar. Please check dykerebellion.com before trying again." });
@@ -80,7 +80,7 @@ async function addRide(i, ride, when) {
 
 async function removeRide(i, id) {
   const title = i.message.embeds?.[0]?.title || 'Ride';
-  try { await calendar({ action: 'remove', id }); } catch (e) {
+  try { await calendar(i, { action: 'remove', id }); } catch (e) {
     console.error('remove failed', e.message);
     await fetch(`${API}/webhooks/${i.application_id}/${i.token}`, { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ content: "I couldn't remove that ride. Please try again in a minute.", flags: EPHEMERAL }) });
@@ -107,6 +107,7 @@ export default async function handler(req, context) {
     return new Response('Bad signature', { status: 401 });
   }
   const i = JSON.parse(body);
+  i.proof = { body, signature: req.headers.get('x-signature-ed25519'), timestamp: req.headers.get('x-signature-timestamp') };
 
   // Discord pings when the address is saved in its settings, so that is when the commands get registered.
   if (i.type === 1) {

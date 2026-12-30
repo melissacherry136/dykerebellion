@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generateKeyPairSync, sign } from 'node:crypto';
+import { createHash, generateKeyPairSync, sign } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { parseDate, parseTime, parseWhen, showWhen } from '../netlify/lib/when.mjs';
 
 const T = '2026-12-30'; // a Wednesday
@@ -27,7 +28,7 @@ test('when', () => {
 
 const { publicKey, privateKey } = generateKeyPairSync('ed25519');
 Object.assign(process.env, { DISCORD_PUBLIC_KEY: publicKey.export({ format: 'der', type: 'spki' }).subarray(-32).toString('hex'),
-  DISCORD_GUILD_ID: 'G', DISCORD_BOT_TOKEN: 'tok', RIDES_SCRIPT_URL: 'https://script.test/exec?key=k' });
+  DISCORD_GUILD_ID: 'G', DISCORD_BOT_TOKEN: 'tok', RIDES_SCRIPT_URL: 'https://script.test/exec' });
 const { default: handler } = await import('../netlify/functions/discord-rides.mjs');
 
 async function send(i, { calendar = { ok: true, id: 'ev1@google.com' }, tamper } = {}) {
@@ -79,7 +80,7 @@ test('only the poster or an admin can remove', async () => {
   const rm = who => ({ type: 3, data: { custom_id: 'rm:U1:ev1@google.com' }, message: { embeds: [{ title: 'Coast Run' }] }, member: who });
   assert.equal((await send(rm({ user: { id: 'U2' }, roles: [], permissions: '0' }))).calls.length, 0);
   for (const m of [{ user: { id: 'U1' }, roles: [], permissions: '0' }, { user: { id: 'U3' }, roles: [], permissions: '8' }]) {
-    const r = await send(rm(m)); assert.equal(r.out.type, 6); assert.deepEqual(r.calls[0].body, { action: 'remove', id: 'ev1@google.com' });
+    const r = await send(rm(m)); assert.equal(r.out.type, 6); const { proof, ...sent } = r.calls[0].body; assert.ok(proof.signature); assert.deepEqual(sent, { action: 'remove', id: 'ev1@google.com' });
   }
 });
 test('role limit', async () => {
@@ -87,4 +88,27 @@ test('role limit', async () => {
   assert.match((await send(submit(good))).out.data.content, /role/);
   assert.equal((await send({ type: 2, data: { name: 'ride' }, member: { user: { id: 'U' }, roles: ['R'], permissions: '0' } })).out.type, 9);
   delete process.env.DISCORD_RIDES_ROLE_ID;
+});
+
+test('calendar script accepts only fresh requests Discord signed for the club server', () => {
+  const src = readFileSync(new URL('../netlify/google/rides-calendar.gs', import.meta.url), 'utf8')
+    .replace(/DISCORD_PUBLIC_KEY = '[^']+'/, `DISCORD_PUBLIC_KEY = '${process.env.DISCORD_PUBLIC_KEY}'`);
+  const signedBytes = b => [...new Int8Array(b)];
+  const Utilities = { DigestAlgorithm: { SHA_512: 1 }, newBlob: t => ({ getBytes: () => signedBytes(Buffer.from(t)) }),
+    computeDigest: (_, b) => signedBytes(createHash('sha512').update(Buffer.from(b)).digest()), parseDate: s => s };
+  const added = [];
+  const CalendarApp = { getCalendarById: () => ({ createEvent: (...a) => { added.push(a); return { setTag() {}, getId: () => 'id1' }; } }) };
+  const ContentService = { MimeType: {}, createTextOutput: t => ({ setMimeType: () => JSON.parse(t) }) };
+  const doPost = new Function('Utilities', 'CalendarApp', 'ContentService', src + '; return doPost;')(Utilities, CalendarApp, ContentService);
+  const post = (over = {}, guild = '1467206937702830176', age = 0) => {
+    const body = JSON.stringify({ guild_id: guild, note: 'café ™ 🏍' }), timestamp = String(Math.floor(Date.now() / 1000) - age);
+    const proof = { body, timestamp, signature: sign(null, Buffer.from(timestamp + body), privateKey).toString('hex'), ...over };
+    return doPost({ postData: { contents: JSON.stringify({ action: 'add', name: 'n', spot: 's', start: 'a', end: 'b', proof }) } });
+  };
+  for (let n = 0; n < 20; n++) assert.deepEqual(post(), { ok: true, id: 'id1' });
+  assert.equal(added.length, 20);
+  const flip = sign(null, Buffer.from('other'), privateKey).toString('hex');
+  for (const bad of [post({ signature: flip }), post({ signature: '0'.repeat(128) }), post({ body: '{"guild_id":"1467206937702830176"}' }), post({}, 'X'), post({}, undefined, 900),
+    doPost({ postData: { contents: '{"action":"add"}' } })]) assert.equal(bad.ok, false);
+  assert.equal(added.length, 20);
 });
