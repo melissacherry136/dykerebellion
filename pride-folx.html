@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pride Folx™ Plush | Dyke Rebellion™</title>
+<meta name="description" content="The Dyke Rebellion™ collection of Pride Folx™: six collectible plush in club patch T-shirts. Cute as fluff. Queer as stuff.">
+<link rel="canonical" href="https://dykerebellion.com/pride-folx.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dyke Rebellion™">
+<meta property="og:url" content="https://dykerebellion.com/pride-folx.html">
+<meta property="og:title" content="Pride Folx™: the Dyke Rebellion™ collection">
+<meta property="og:description" content="Six collectible plush in club patch T-shirts. Cute as fluff. Queer as stuff.">
+<meta property="og:image" content="https://dykerebellion.com/pride-folx/collection.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://use.typekit.net/kbi4kby.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500&display=swap');
+:root{
+  --ink:#0B0A0E; --ink-2:#16121E;
+  --purple:#49266D; --purple-lt:#8B5CC4;
+  --bone:#F4F1F7; --bone-dim:#A99FB6;
+  --red:#D70F15; --line:rgba(244,241,247,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink); color:var(--bone);
+  font-family:'Inter',system-ui,sans-serif;
+  min-height:100vh; display:flex; flex-direction:column;
+  align-items:center; text-align:center;
+  padding:48px 24px; overflow-x:hidden; position:relative;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(73,38,109,.55), transparent 60%),
+    radial-gradient(80% 60% at 80% 110%, rgba(139,92,196,.18), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 2px, transparent 2px 4px);
+  mix-blend-mode:screen; opacity:.5;
+}
+.stage{position:relative; z-index:2; max-width:600px; width:100%; margin:auto 0; animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.patch{
+  width:min(34vw,140px); margin:0 auto 22px;
+  filter:drop-shadow(0 0 30px rgba(11,10,14,.9));
+}
+.eyebrow{
+  font-family:'Oswald',sans-serif; text-transform:uppercase;
+  letter-spacing:.4em; font-size:.72rem; font-weight:600;
+  color:var(--purple-lt); margin-bottom:14px;
+}
+h1{
+  font-family:bronson-gothic-jf,'Oswald',sans-serif; text-transform:uppercase; font-weight:400;
+  line-height:.96; letter-spacing:.01em; font-size:clamp(2.2rem,7vw,3.6rem);
+}
+h1 .hl{color:var(--purple-lt)}
+.lede{color:var(--bone-dim); max-width:42ch; margin:18px auto 0; font-size:1.02rem; line-height:1.6}
+
+
+.btn{
+  font-family:'Oswald',sans-serif; text-transform:uppercase; font-weight:600;
+  letter-spacing:.16em; font-size:.92rem; color:var(--bone);
+  text-decoration:none; cursor:pointer;
+  padding:14px 30px; border:1.5px solid var(--line); border-radius:2px;
+  background:rgba(244,241,247,.02);
+  transition:color .2s,border-color .2s,background .2s,transform .15s;
+}
+.btn:hover{color:#fff; border-color:var(--purple-lt); background:rgba(139,92,196,.14); transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(92deg,var(--purple),var(--red)); border-color:transparent; color:#fff}
+.btn.primary:hover{transform:translateY(-2px); filter:brightness(1.08)}
+.stage{max-width:1080px; width:100%}
+.tagline{font-family:'Bungee',cursive; font-size:clamp(.95rem,3vw,1.3rem); margin:16px 0 0}
+.hero{display:block; width:100%; height:auto; margin:30px auto 0; border:1.5px solid var(--line); border-radius:10px}
+.shirts{border:0; margin:36px 0 26px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center}
+.shirts legend{float:left; width:100%; margin-bottom:12px; font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.16em; font-size:.9rem}
+.shirts label{position:relative; cursor:pointer}
+.shirts input{position:absolute; opacity:0}
+.shirts span{display:flex; align-items:center; gap:10px; min-height:46px; padding:0 18px; border:1.5px solid var(--line); border-radius:2px; font-family:'Oswald',sans-serif}
+.shirts i{width:18px; height:18px; border-radius:50%; background:var(--c)}
+.shirts input:checked+span{border-color:var(--red); background:var(--ink-2)}
+.shirts input:focus-visible+span,.btn:focus-visible{outline:3px solid var(--purple-lt); outline-offset:2px}
+.crew{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+.folx{display:flex; flex-direction:column; border:1.5px solid var(--line); border-radius:6px; overflow:hidden; background:var(--ink-2)}
+.folx img{display:block; width:100%; height:auto; aspect-ratio:1; background:#fff}
+.folx h3{font-family:'Bungee',cursive; font-weight:400; font-size:1.1rem; border-top:2px solid var(--red); padding:16px 10px 0}
+.folx p{color:#c4bbcf; font-size:.97rem; line-height:1.55; padding:8px 16px 18px}
+.folx .btn{margin:auto 16px 18px; padding:13px 8px; letter-spacing:.08em}
+.facts{max-width:620px; margin:48px auto 0; text-align:left}
+.facts h2{font-family:bronson-gothic-jf,'Oswald',sans-serif; font-weight:400; text-transform:uppercase; font-size:1.9rem; text-align:center}
+.facts ul{margin:18px 0 0; padding-left:20px; color:#c4bbcf; line-height:1.6}
+.facts li{margin:6px 0}
+.back{display:inline-block; margin-top:34px; font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.16em; font-size:.78rem; color:var(--purple-lt); text-decoration:none}
+.back:hover{color:#fff}
+footer{position:relative; z-index:2; margin-top:auto; padding-top:48px; font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.2em; font-size:.66rem; color:#8d8499}
+@media (max-width:760px){.crew{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px} .folx p{padding:8px 10px 14px; font-size:.9rem} .folx h3{font-size:.92rem} .folx .btn{margin:auto 10px 12px; font-size:.82rem}}
+@media (max-width:420px){.crew{grid-template-columns:minmax(0,1fr)} .folx h3{font-size:1.1rem} .folx p{font-size:.97rem}}
+@media (prefers-reduced-motion:reduce){.stage,.patch{animation:none}}
+</style>
+</head>
+<body>
+  <div class="stage">
+    <a href="/"><img class="patch" src="logo.png" alt="Dyke Rebellion™ home"></a>
+    <h1>Pride <span class="hl">Folx™</span></h1>
+    <p class="tagline">Cute as fluff. Queer as stuff.</p>
+    <img class="hero" src="pride-folx/collection.jpg" width="1800" height="1014" alt="All six Pride Folx™ plush, Pam, Bun, Goldie, Jaggie, Butch and Knit, in ash Dyke Rebellion™ patch T-shirts">
+
+    <fieldset class="shirts" id="shirts">
+      <legend>Pick a shirt color</legend>
+      <label><input type="radio" name="shirt" value="ash" checked><span style="--c:#c9cac8"><i></i>Ash</span></label>
+      <label><input type="radio" name="shirt" value="white"><span style="--c:#fff"><i></i>White</span></label>
+      <label><input type="radio" name="shirt" value="lavender"><span style="--c:#b294e6"><i></i>Lavender</span></label>
+    </fieldset>
+
+    <div class="crew">
+      <article class="folx" data-k="pam">
+        <img src="pride-folx/pam-ash.jpg" width="720" height="720" loading="lazy" alt="Pam the Panda plush in an ash Dyke Rebellion™ T-shirt">
+        <h3>Pam the Panda</h3>
+        <p>The community ambassador. Pam knows every rider by name and has already saved you a spot in the lineup.</p>
+        <a class="btn primary buy" href="https://dyke-rebellion.myshopify.com/products/pride-folx%E2%84%A2-plush-dyke-rebellion%E2%84%A2?variant=49779365347412" target="_blank" rel="noopener">Buy Pam · $39</a>
+      </article>
+      <article class="folx" data-k="bun">
+        <img src="pride-folx/bun-ash.jpg" width="720" height="720" loading="lazy" alt="Bun the Bunny plush in an ash Dyke Rebellion™ T-shirt">
+        <h3>Bun the Bunny</h3>
+        <p>The flirtatious troublemaker. Bun winked at you at the stoplight, and will deny it.</p>
+        <a class="btn primary buy" href="https://dyke-rebellion.myshopify.com/products/pride-folx%E2%84%A2-plush-dyke-rebellion%E2%84%A2?variant=49779365249108" target="_blank" rel="noopener">Buy Bun · $39</a>
+      </article>
+      <article class="folx" data-k="goldie">
+        <img src="pride-folx/goldie-ash.jpg" width="720" height="720" loading="lazy" alt="Goldie the Lion plush in an ash Dyke Rebellion™ T-shirt">
+        <h3>Goldie the Lion</h3>
+        <p>The glamorous one. The helmet hair is natural. The entrance is rehearsed.</p>
+        <a class="btn primary buy" href="https://dyke-rebellion.myshopify.com/products/pride-folx%E2%84%A2-plush-dyke-rebellion%E2%84%A2?variant=49779365314644" target="_blank" rel="noopener">Buy Goldie · $39</a>
+      </article>
+      <article class="folx" data-k="jaggie">
+        <img src="pride-folx/jaggie-ash.jpg" width="720" height="720" loading="lazy" alt="Jaggie the Jaguar plush in an ash Dyke Rebellion™ T-shirt">
+        <h3>Jaggie the Jaguar</h3>
+        <p>The fierce fashionista. Jaggie wore spots before they were in, and says they go with purple.</p>
+        <a class="btn primary buy" href="https://dyke-rebellion.myshopify.com/products/pride-folx%E2%84%A2-plush-dyke-rebellion%E2%84%A2?variant=49779365281876" target="_blank" rel="noopener">Buy Jaggie · $39</a>
+      </article>
+      <article class="folx" data-k="butch">
+        <img src="pride-folx/butch-ash.jpg" width="720" height="720" loading="lazy" alt="Butch the Bear plush in an ash Dyke Rebellion™ T-shirt">
+        <h3>Butch the Bear</h3>
+        <p>The tough one with a soft heart. Butch will fix your bike, then cry at your wedding.</p>
+        <a class="btn primary buy" href="https://dyke-rebellion.myshopify.com/products/pride-folx%E2%84%A2-plush-dyke-rebellion%E2%84%A2?variant=49779365216340" target="_blank" rel="noopener">Buy Butch · $39</a>
+      </article>
+      <article class="folx" data-k="knit">
+        <img src="pride-folx/knit-ash.jpg" width="720" height="720" loading="lazy" alt="Knit the Sheep plush in an ash Dyke Rebellion™ T-shirt">
+        <h3>Knit the Sheep</h3>
+        <p>The unapologetic nonconformist. Knit has never followed the flock and always takes the long way home.</p>
+        <a class="btn primary buy" href="https://dyke-rebellion.myshopify.com/products/pride-folx%E2%84%A2-plush-dyke-rebellion%E2%84%A2?variant=49779365380180" target="_blank" rel="noopener">Buy Knit · $39</a>
+      </article>
+    </div>
+
+    <section class="facts">
+      <h2>The Details</h2>
+      <ul>
+        <li>About 8 inches tall</li>
+        <li>100% cotton T-shirt with the Dyke Rebellion™ patch printed on the front</li>
+        <li>Adult collectible, not a children's toy</li>
+        <li>Made to order and shipped within the US</li>
+        <li>Shipping is added at checkout</li>
+        <li>Machine wash cold. Do not bleach, tumble dry, iron or dry clean.</li>
+      </ul>
+    </section>
+    <a class="back" href="/">↑ Back to home</a>
+  </div>
+  <footer>© <span id="yr"></span> Dyke Rebellion™</footer>
+  <script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  // Shopify listing in the Dyke Rebellion store: product address and one variant id per character and shirt
+  const SHOP={url:'https://dyke-rebellion.myshopify.com/products/pride-folx%E2%84%A2-plush-dyke-rebellion%E2%84%A2',variants:{"butch-ash": 49779365216340, "bun-ash": 49779365249108, "jaggie-ash": 49779365281876, "goldie-ash": 49779365314644, "pam-ash": 49779365347412, "knit-ash": 49779365380180, "butch-lavender": 49779365412948, "bun-lavender": 49779365445716, "jaggie-lavender": 49779365478484, "goldie-lavender": 49779365511252, "pam-lavender": 49779365544020, "knit-lavender": 49779365576788, "butch-white": 49779365609556, "bun-white": 49779365642324, "jaggie-white": 49779365675092, "goldie-white": 49779365707860, "pam-white": 49779365740628, "knit-white": 49779365773396}};
+  function dress(c){
+    document.querySelectorAll('.folx').forEach(f=>{
+      const k=f.dataset.k, img=f.querySelector('img'), a=f.querySelector('.buy');
+      img.src='pride-folx/'+k+'-'+c+'.jpg';
+      img.alt=f.querySelector('h3').textContent+' plush in '+(c==='ash'?'an ':'a ')+c+' Dyke Rebellion™ T-shirt';
+      const v=SHOP.variants[k+'-'+c];
+      if(SHOP.url) a.href=SHOP.url+(v?'?variant='+v:'');
+    });
+  }
+  document.getElementById('shirts').addEventListener('change',e=>dress(e.target.value));
+  dress(document.querySelector('#shirts input:checked').value);
+  </script>
+</body>
+</html>
