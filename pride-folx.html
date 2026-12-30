@@ -181,7 +181,7 @@ footer{position:relative; z-index:2; margin-top:auto; padding-top:48px; font-fam
   function dress(c){
     document.querySelectorAll('.folx').forEach(f=>{
       const k=f.dataset.k, img=f.querySelector('img'), a=f.querySelector('.buy');
-      img.src='pride-folx/'+k+'-'+c+'.jpg';
+      img.src='pride-folx/'+k+'-'+c+'.jpg'+(/navy|maroon|forest/.test(c)?'?v=2':''); // v=2: white patch outline
       img.alt=f.querySelector('h3').textContent+' plush in '+(/^[aio]/.test(c)?'an ':'a ')+c.replace('-',' ')+' Dyke Rebellion™ T-shirt';
       const v=SHOP.variants[k+'-'+c];
       if(SHOP.url) a.href=SHOP.url+(v?'?variant='+v:'');
