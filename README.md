@@ -29,6 +29,6 @@ To work locally, clone this repo (for example with GitHub Desktop), edit, then c
 
 ## Rides from Discord
 
-Members use `/ride` (or an **Add a Ride** button) in the club's Discord. `netlify/functions/discord-rides.mjs` checks the request really came from Discord, then passes the ride to the Google Apps Script in `netlify/google/rides-calendar.gs`, which writes it to the ride calendar. The environment variables it needs are listed at the top of the function; until they are set it answers "Not set up yet".
+Members use `/ride` (or an **Add a Ride** button) in the club's Discord. `netlify/functions/discord-rides.mjs` checks the request really came from Discord, then passes the ride to the Google Apps Script in `netlify/google/rides-calendar.gs`, which writes it to the ride calendar. The environment variables it needs are listed at the top of the function. After changing one, redeploy the site. To register changed commands, save the interactions address (`https://dykerebellion.com/api/discord-rides`) again in the Discord app. After changing the `.gs` file, paste it into the Apps Script project and deploy a new version there.
 
 Run the tests with `node --test tests/*.mjs`.
