@@ -16,4 +16,8 @@
     <loc>https://dykerebellion.com/join.html</loc>
     <lastmod>2026-12-31</lastmod>
   </url>
+  <url>
+    <loc>https://dykerebellion.com/rides</loc>
+    <changefreq>daily</changefreq>
+  </url>
 </urlset>

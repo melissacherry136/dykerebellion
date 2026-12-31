@@ -19,6 +19,8 @@ This repo is a static site with no build step. Each page carries its own styles 
 
 The Rides section embeds the public **"Dyke Rebellion Rides & Events"** Google Calendar, so new rides added in Google Calendar appear on the site automatically.
 
+**`/rides`** is written fresh by `netlify/functions/rides-page.mjs` from that same calendar, as plain text search engines can read. Upcoming rides show the time, meeting spot and notes; once the day is over a ride moves to that year's list with just its name and date. The 2026 list is typed in `netlify/lib/rode-2026.mjs` and on `join.html`. `netlify/lib/ical.min.js` is the ical.js library (MPL-2.0), copied in so the site needs no install step.
+
 ## Deploying
 
 Netlify is connected to this repo for continuous deployment. **Any commit pushed to the `main` branch is built and published to https://www.dykerebellion.com automatically** — usually within a few seconds. There is no build command; Netlify just serves the files.

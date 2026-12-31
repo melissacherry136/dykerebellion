@@ -1,0 +1,20 @@
+// The club's 2026 events, with the names and dates Melissa gave. The calendar is only complete from 2027 on,
+// so 2026 comes from here and every later year comes from the calendar. join.html shows the same list.
+export const RODE_2026 = [
+  ['2026-05-14', "Women's Weekend", '2026-05-17'],
+  ['2026-05-30', 'Mendo Pride'],
+  ['2026-05-31', 'Clayton Pride'],
+  ['2026-06-06', 'Sonoma Pride'],
+  ['2026-06-13', 'Juneteenth Jamboree Roll to Allensworth'],
+  ['2026-06-20', 'Napa Pride'],
+  ['2026-06-21', 'Sonoma Dyke March'],
+  ['2026-06-27', 'SF Dyke March'],
+  ['2026-06-28', 'SF Pride'],
+  ['2026-08-16', 'Oakland Pride'],
+  ['2026-08-20', 'Dream Roll', '2026-08-23'],
+  ['2026-09-07', 'Delta Rebellion Ride'],
+  ['2026-09-19', 'Russian River Pride'],
+  ['2026-09-25', 'Babes Ride Out', '2026-09-27'],
+  ['2026-10-11', 'Indigenous Peoples Day Fundraiser'],
+  ['2026-12-19', 'Knyte Ryderz Mega Toy Run'],
+].map(([date, name, last = date]) => ({ date, last, name }));
