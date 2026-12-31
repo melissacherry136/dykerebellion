@@ -101,8 +101,11 @@ h2 .hl{color:var(--purple-lt)}
 .path .btn{display:inline-block; margin-top:20px}
 .path p a,.faq p a{color:var(--bone)}
 .been{margin-top:56px}
-.been ul{list-style:none; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:20px}
-.been li{border:1.5px solid var(--line); border-radius:20px; padding:8px 16px; font-size:.95rem; color:var(--bone); background:var(--ink-2)}
+.been ul{list-style:none; max-width:480px; margin:20px auto 0; text-align:left}
+.been li{display:flex; gap:18px; align-items:center; padding:12px 4px; border-top:1px solid var(--line)}
+.been li:last-child{border-bottom:1px solid var(--line)}
+.been time{flex:0 0 104px; font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.06em; color:var(--bone); border-right:2px solid var(--red)}
+.been span{color:var(--bone); line-height:1.4}
 .faq{text-align:left; margin-top:56px}
 .faq h2{text-align:center; margin-bottom:14px}
 .faq h3{font-family:'Oswald',sans-serif; font-weight:600; font-size:1.08rem; letter-spacing:.02em; margin-top:24px}
@@ -148,22 +151,22 @@ footer{position:relative; z-index:2; margin-top:auto; padding-top:48px;
     <section class="been" id="rode-2026">
       <h2>Where We Rode <span class="hl">in 2026</span></h2>
       <ul>
-        <li>Women's Weekend</li>
-        <li>Mendo Pride</li>
-        <li>Clayton Pride</li>
-        <li>Sonoma Pride</li>
-        <li>Juneteenth Jamboree Roll to Allensworth</li>
-        <li>Napa Pride</li>
-        <li>Sonoma Dyke March</li>
-        <li>SF Dyke March</li>
-        <li>SF Pride</li>
-        <li>Oakland Pride</li>
-        <li>Dream Roll</li>
-        <li>Delta Rebellion Ride</li>
-        <li>Russian River Pride</li>
-        <li>Babes Ride Out</li>
-        <li>Indigenous Peoples Day Fundraiser</li>
-        <li>Knyte Ryderz Mega Toy Run</li>
+        <li><time datetime="2026-05-14">May 14–17</time><span>Women's Weekend</span></li>
+        <li><time datetime="2026-05-30">May 30</time><span>Mendo Pride</span></li>
+        <li><time datetime="2026-05-31">May 31</time><span>Clayton Pride</span></li>
+        <li><time datetime="2026-06-06">June 6</time><span>Sonoma Pride</span></li>
+        <li><time datetime="2026-06-13">June 13</time><span>Juneteenth Jamboree Roll to Allensworth</span></li>
+        <li><time datetime="2026-06-20">June 20</time><span>Napa Pride</span></li>
+        <li><time datetime="2026-06-21">June 21</time><span>Sonoma Dyke March</span></li>
+        <li><time datetime="2026-06-27">June 27</time><span>SF Dyke March</span></li>
+        <li><time datetime="2026-06-28">June 28</time><span>SF Pride</span></li>
+        <li><time datetime="2026-08-16">Aug 16</time><span>Oakland Pride</span></li>
+        <li><time datetime="2026-08-20">Aug 20–23</time><span>Dream Roll</span></li>
+        <li><time datetime="2026-09-07">Sept 7</time><span>Delta Rebellion Ride</span></li>
+        <li><time datetime="2026-09-19">Sept 19</time><span>Russian River Pride</span></li>
+        <li><time datetime="2026-09-25">Sept 25–27</time><span>Babes Ride Out</span></li>
+        <li><time datetime="2026-10-11">Oct 11</time><span>Indigenous Peoples Day Fundraiser</span></li>
+        <li><time datetime="2026-12-19">Dec 19</time><span>Knyte Ryderz Mega Toy Run</span></li>
       </ul>
     </section>
 
