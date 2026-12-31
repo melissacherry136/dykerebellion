@@ -50,6 +50,7 @@ const eventData = r => ({ '@type': 'Event', name: r.name,
 export function page(rides, today) {
   const upcoming = (rides || []).filter(r => r.last >= today);
   const past = [...RODE_2026, ...(rides || []).filter(r => r.date >= '2027-01-01')].filter(r => r.last < today);
+  const season = (upcoming[0]?.date || today).slice(0, 4); // the year of the next ride, so it turns over by itself
   const years = [...new Set(past.map(r => r.date.slice(0, 4)))].sort().reverse();
   const data = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'CollectionPage', '@id': 'https://dykerebellion.com/rides#page', url: 'https://dykerebellion.com/rides',
@@ -117,7 +118,8 @@ h1,h2,h3{font-family:bronson-gothic-jf,'Oswald',sans-serif; text-transform:upper
 h1{line-height:.96; letter-spacing:.01em; font-size:clamp(2.2rem,7vw,3.6rem)}
 h2{font-size:clamp(1.5rem,5vw,2rem); letter-spacing:.02em}
 .hl{color:var(--purple-lt)}
-.lede{color:var(--bone-dim); max-width:42ch; margin:18px auto 0; font-size:1.02rem; line-height:1.6}
+.tagline{font-family:'Bungee',sans-serif; text-transform:uppercase; font-size:clamp(1rem,4.6vw,1.5rem); line-height:1.2; letter-spacing:.02em; margin-top:18px}
+.year{font-family:bronson-gothic-jf,'Oswald',sans-serif; font-size:clamp(2.6rem,10vw,4rem); line-height:1; color:var(--purple-lt); margin-top:16px}
 .btn{
   display:inline-block; margin-top:28px;
   font-family:'Oswald',sans-serif; text-transform:uppercase; font-weight:600;
@@ -162,7 +164,8 @@ footer{position:relative; z-index:2; margin-top:auto; padding-top:48px;
     <a href="/"><img class="patch" src="/logo.png" width="1300" height="1126" style="height:auto" alt="Dyke Rebellion™ patch — purple triangle with a flaming spoked motorcycle wheel"></a>
     <p class="eyebrow">Dyke Rebellion™</p>
     <h1>Rides &amp; <span class="hl">Events</span></h1>
-    <p class="lede">See what's coming up around the San Francisco Bay Area and where we've been. Anyone can ride with us, member or not.</p>
+    <p class="tagline">Always Riding Never Hiding</p>
+    <p class="year">${season}</p>
 
     <section id="upcoming">
       <h2>Coming <span class="hl">Up</span></h2>${upcoming.length ? `
@@ -174,7 +177,7 @@ footer{position:relative; z-index:2; margin-top:auto; padding-top:48px;
     </section>
 ${years.map(y => `
     <section id="rode-${y}">
-      <h2>Always Riding Never Hiding <span class="hl">${y}</span></h2>
+      <h2>Past Events <span class="hl">${y}</span></h2>
       <ul class="been">${past.filter(r => r.date.startsWith(y)).map(r => `
         <li><time datetime="${r.date}">${span(r)}</time><span>${esc(r.name)}</span></li>`).join('')}
       </ul>

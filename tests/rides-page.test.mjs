@@ -74,3 +74,9 @@ test('2026 list matches the Join page', () => {
   const join = [...readFileSync(new URL('../join.html', import.meta.url), 'utf8').matchAll(/<li><time datetime="([\d-]+)">[^<]*<\/time><span>([^<]+)</g)].map(m => [m[1], m[2]]);
   assert.deepEqual(RODE_2026.map(r => [r.date, r.name]), join);
 });
+test('the year under the title follows the next ride', () => {
+  const year = (rides, today) => page(rides, today).match(/class="year">(\d+)</)[1];
+  const [r] = read('2026-12-31', PORT_COSTA);
+  assert.equal(year([r], '2026-12-31'), '2027');
+  assert.equal(year([], '2027-06-01'), '2027');
+});
