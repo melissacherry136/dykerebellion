@@ -6,10 +6,12 @@ Live site: https://dykerebellion.com
 
 ## How it works
 
-This repo is a single, self-contained static site. `index.html` has all styles, scripts, and the club patch (embedded) inlined — no build step required.
+This repo is a static site with no build step. Each page carries its own styles and scripts.
 
-- **`index.html`** — the whole site (hero, buttons, ride calendar, Merch, Founders, contact).
-- **`logo.png`** — transparent club patch, used for social/link-preview images.
+- **`index.html`** — the homepage (hero, buttons, About, ride calendar, Pride Folx™, Founders).
+- **`join.html`** — how to ride with, join or support the club, plus quick answers.
+- **`founders/`** — the homepage founder photos.
+- **`logo.png`** — transparent club patch, used on every page and in the search data.
 - **`og-image.jpg`** — 1200×630 link-preview image (Facebook, iMessage, etc.).
 - **`favicon.ico`, `favicon-48.png`, `icon-192.png`, `apple-touch-icon.png`** — browser/search-result icons.
 - **`robots.txt`, `sitemap.xml`** — search-engine crawling. Bump `<lastmod>` in the sitemap when the page changes.
