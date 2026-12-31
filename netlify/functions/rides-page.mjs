@@ -120,15 +120,6 @@ h2{font-size:clamp(1.5rem,5vw,2rem); letter-spacing:.02em}
 .hl{color:var(--purple-lt)}
 .tagline{font-family:'Bungee',sans-serif; text-transform:uppercase; font-size:clamp(1rem,4.6vw,1.5rem); line-height:1.2; letter-spacing:.02em; margin-top:18px}
 .year{font-family:bronson-gothic-jf,'Oswald',sans-serif; font-size:clamp(2.6rem,10vw,4rem); line-height:1; color:var(--purple-lt); margin-top:16px}
-.btn{
-  display:inline-block; margin-top:28px;
-  font-family:'Oswald',sans-serif; text-transform:uppercase; font-weight:600;
-  letter-spacing:.16em; font-size:.92rem; color:#fff; text-decoration:none;
-  padding:14px 30px; border:1.5px solid transparent; border-radius:2px;
-  background:linear-gradient(92deg,var(--purple),var(--red));
-  transition:filter .2s,transform .15s;
-}
-.btn:hover{transform:translateY(-2px); filter:brightness(1.08)}
 section{margin-top:56px}
 ul{list-style:none; text-align:left}
 .rides{margin-top:20px}
@@ -173,7 +164,6 @@ footer{position:relative; z-index:2; margin-top:auto; padding-top:48px;
       </ul>` : `
       <p class="none">${rides ? 'No rides are posted right now. Check back soon, or ask in <a href="https://www.facebook.com/groups/1301056918646880/" target="_blank" rel="noopener">our Facebook group</a>.'
     : `We can't load the upcoming rides right now. You can see them on <a href="${OPEN}" target="_blank" rel="noopener">our Google Calendar</a>.`}</p>`}
-      <a class="btn" href="/join.html">Join the Rebellion</a>
     </section>
 ${years.map(y => `
     <section id="rode-${y}">

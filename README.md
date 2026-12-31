@@ -9,7 +9,7 @@ Live site: https://dykerebellion.com
 This repo is a static site with no build step. Each page carries its own styles and scripts.
 
 - **`index.html`** — the homepage (hero, buttons, About, ride calendar, Pride Folx™, Founders).
-- **`join.html`** — how to ride with, join or support the club, plus quick answers.
+- **`join.html`** — how to ride with and support the club (joining info is off for now, 2026-12-31), plus quick answers.
 - **`founders/`** — the homepage founder photos.
 - **`logo.png`** — transparent club patch, used on every page and in the search data.
 - **`og-image.jpg`** — 1200×630 link-preview image (Facebook, iMessage, etc.).
