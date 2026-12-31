@@ -13,6 +13,7 @@ export const RODE_2026 = [
   ['2026-08-16', 'Oakland Pride'],
   ['2026-08-20', 'Dream Roll', '2026-08-23'],
   ['2026-09-07', 'Delta Rebellion Ride'],
+  ['2026-09-12', 'Reno Pride'],
   ['2026-09-19', 'Russian River Pride'],
   ['2026-09-25', 'Babes Ride Out', '2026-09-27'],
   ['2026-10-11', 'Indigenous Peoples Day Fundraiser'],
